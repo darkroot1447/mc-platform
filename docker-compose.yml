@@ -1,0 +1,103 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mcplatform-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mcplatform
+      POSTGRES_PASSWORD: mcplatform
+      POSTGRES_DB: mcplatform
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mcplatform"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: mcplatform-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  panel-backend:
+    build: ./panel-backend
+    container_name: mcplatform-panel-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://mcplatform:mcplatform@postgres:5432/mcplatform
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-to-a-long-random-string}
+      DOCKER_HOST: unix:///var/run/docker.sock
+      MINECRAFT_DOCKER_IMAGE: itzg/minecraft-server
+      SERVERS_DATA_DIR: /data/servers
+      MC_PORT_RANGE_START: "25565"
+      MC_PORT_RANGE_END: "25600"
+    volumes:
+      # Let the backend manage sibling containers on the host Docker engine.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Per-server data (worlds, plugins, configs) lives on the host so it
+      # survives container recreation and is reachable by the file manager.
+      - ./data/servers:/data/servers
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  panel-frontend:
+    build:
+      context: ./panel-frontend
+    container_name: mcplatform-panel-frontend
+    restart: unless-stopped
+    depends_on:
+      - panel-backend
+    environment:
+      VITE_API_BASE_URL: /api
+    ports:
+      - "5173:80"
+
+  player-website:
+    build:
+      context: ./player-website
+    container_name: mcplatform-player-website
+    restart: unless-stopped
+    depends_on:
+      - panel-backend
+    environment:
+      BACKEND_API_URL: http://panel-backend:8000
+      NEXT_PUBLIC_SERVER_ID: "1"
+    ports:
+      - "3000:3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: mcplatform-nginx
+    restart: unless-stopped
+    depends_on:
+      - panel-backend
+      - panel-frontend
+      - player-website
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    ports:
+      - "80:80"
+
+volumes:
+  postgres_data:

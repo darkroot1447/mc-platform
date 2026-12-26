@@ -1,0 +1,63 @@
+name: MCPlatformCore
+version: '${project.version}'
+main: com.mcplatform.core.MCPlatformCore
+api-version: '1.20'
+author: mc-platform
+description: >
+  Core gameplay plugin for the MC Platform project: SQLite-backed economy,
+  group permissions, teleport/home/warp/spawn commands, and an RCON-friendly
+  data bridge (/papi-balance, /papi-online, /papi-playtime) used by the
+  panel backend and player website.
+
+commands:
+  balance:
+    description: Show your or another player's balance.
+    usage: /balance [player]
+    aliases: [bal, money]
+  pay:
+    description: Pay another player from your balance.
+    usage: /pay <player> <amount>
+  eco:
+    description: Admin economy management.
+    usage: /eco <give|take|set> <player> <amount>
+    permission: mcplatform.admin.eco
+  tp:
+    description: Teleport to a player.
+    usage: /tp <player>
+  home:
+    description: Manage and teleport to your homes.
+    usage: /home <set|list|delete|go> [name]
+  warp:
+    description: Manage and teleport to server warps.
+    usage: /warp <set|list|delete|tp> [name]
+    permission: mcplatform.warp
+  spawn:
+    description: Teleport to the server spawn point.
+    usage: /spawn
+  setgroup:
+    description: Set a player's permission group (admin/mod/vip/player).
+    usage: /setgroup <player> <group>
+    permission: mcplatform.admin.permissions
+  papi-balance:
+    description: "[RCON bridge] Print PLAYER_DATA line with balance/playtime for a player."
+    usage: /papi-balance <player>
+  papi-online:
+    description: "[RCON bridge] Print ONLINE_LIST line with all online players."
+    usage: /papi-online
+  papi-playtime:
+    description: "[RCON bridge] Print PLAYTIME line with a player's playtime in minutes."
+    usage: /papi-playtime <player>
+
+permissions:
+  mcplatform.admin.eco:
+    default: op
+  mcplatform.admin.permissions:
+    default: op
+  mcplatform.warp:
+    default: true
+  mcplatform.group.admin:
+    default: false
+  mcplatform.group.mod:
+    default: false
+  mcplatform.group.vip:
+    default: false

@@ -1,0 +1,15 @@
+# MCPlatformCore configuration
+database:
+  file: plugins/MCPlatformCore/data.db
+
+economy:
+  starting-balance: 100.0
+  currency-symbol: "₺"
+
+spawn:
+  world: world
+  x: 0.5
+  y: 65.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
