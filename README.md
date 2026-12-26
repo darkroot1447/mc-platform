@@ -3,33 +3,9 @@
 > 🇹🇷 Aternos tarzı sunucu yönetim paneli + LeaderOS tarzı oyuncu web sitesi + özel yazılmış core plugin.
 > 🇬🇧 An Aternos-style server management panel + a LeaderOS-style player website + a custom core gameplay plugin.
 
-```
-                        ┌──────────────────────────┐
-                        │        VDS / Host         │
-                        │                          │
-  ┌───────────────┐      │  ┌──────────────────────┐  │
-  │   Admin Web   │◄─────┼──┤   Panel API (FastAPI) │  │
-  │  (React/Vite) │      │  │  - Auth (JWT)         │  │
-  └───────────────┘      │  │  - Docker SDK         │  │
-                        │  │  - WebSocket (console) │  │
-  ┌───────────────┐      │  │  - RCON bridge        │  │
-  │ Player Website│◄─────┼──┤  - Scheduled jobs     │  │
-  │  (Next.js)    │      │  └──────────┬───────────┘  │
-  └───────────────┘      │             │               │
-                        │   ┌─────────▼─────────┐    │
-                        │   │   Docker Engine     │    │
-                        │   │  ┌───────┐┌───────┐ │    │
-                        │   │  │ MC #1 ││ MC #2 │ │    │
-                        │   │  │ Paper ││ Paper │ │    │
-                        │   │  │+Core  ││+Core  │ │    │
-                        │   │  │Plugin ││Plugin │ │    │
-                        │   │  └───────┘└───────┘ │    │
-                        │   └─────────────────────┘    │
-                        │                               │
-                        │   PostgreSQL (shared DB)      │
-                        │   Redis (cache/queue)         │
-                        └──────────────────────────────┘
-```
+<p align="center">
+  <img src="docs/assets/mc-platform-architecture.svg" alt="MC Platform mimari diyagramı" width="100%" />
+</p>
 
 ## 🇹🇷 Proje Hakkında
 

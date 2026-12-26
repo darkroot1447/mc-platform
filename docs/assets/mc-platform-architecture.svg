@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">MC Platform architecture</title>
+  <desc id="description">Admin panel and player website connect to a FastAPI backend, which manages Minecraft servers through Docker and uses PostgreSQL and Redis.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c31"/>
+    </linearGradient>
+    <linearGradient id="api" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#7dd3fc"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .label { fill: #f8fafc; font-size: 20px; font-weight: 700; }
+      .sub { fill: #b7c5d8; font-size: 14px; }
+      .tag { fill: #91a4bc; font-size: 12px; letter-spacing: 1.5px; font-weight: 700; }
+      .box { fill: #172338; stroke: #33445f; stroke-width: 1.5; }
+      .link { fill: none; stroke: #7dd3fc; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="700" rx="28" fill="url(#bg)"/>
+  <circle cx="1060" cy="90" r="170" fill="#1d4ed8" opacity=".09"/>
+  <circle cx="100" cy="630" r="190" fill="#7c3aed" opacity=".08"/>
+
+  <text x="60" y="68" fill="#f8fafc" font-size="30" font-weight="750">MC Platform</text>
+  <text x="60" y="98" fill="#91a4bc" font-size="15">Self-hosted Minecraft server management · One control plane, multiple services</text>
+
+  <text class="tag" x="75" y="151">WEB EXPERIENCES</text>
+  <rect class="box" x="75" y="170" width="270" height="112" rx="18"/>
+  <rect x="75" y="170" width="7" height="112" rx="3" fill="#38bdf8"/>
+  <text class="label" x="101" y="211">Admin Panel</text>
+  <text class="sub" x="101" y="239">React · Vite · Tailwind</text>
+  <text class="sub" x="101" y="261">Servers · Console · Files</text>
+
+  <rect class="box" x="855" y="170" width="270" height="112" rx="18"/>
+  <rect x="855" y="170" width="7" height="112" rx="3" fill="#a78bfa"/>
+  <text class="label" x="881" y="211">Player Website</text>
+  <text class="sub" x="881" y="239">Next.js · App Router</text>
+  <text class="sub" x="881" y="261">Status · Leaderboard · Store</text>
+
+  <text class="tag" x="480" y="315">CONTROL PLANE</text>
+  <rect x="465" y="333" width="270" height="142" rx="20" fill="url(#api)" stroke="#a5b4fc" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="495" y="376" fill="#fff" font-size="23" font-weight="750">Panel API</text>
+  <text x="495" y="405" fill="#e0e7ff" font-size="14">FastAPI · JWT · SQLAlchemy</text>
+  <text x="495" y="432" fill="#e0e7ff" font-size="14">REST · WebSocket · RCON</text>
+  <text x="495" y="455" fill="#c7d2fe" font-size="12">Auth and server orchestration</text>
+
+  <path class="link" d="M345 226H420Q445 226 445 251V365H455"/>
+  <path class="link" d="M855 226H780Q755 226 755 251V365H745"/>
+
+  <text class="tag" x="75" y="526">INFRASTRUCTURE</text>
+  <rect class="box" x="75" y="545" width="270" height="105" rx="18"/>
+  <text class="label" x="101" y="585">Docker Engine</text>
+  <text class="sub" x="101" y="613">Creates and runs server containers</text>
+
+  <rect class="box" x="465" y="545" width="210" height="105" rx="18"/>
+  <text class="label" x="491" y="585">PostgreSQL</text>
+  <text class="sub" x="491" y="613">Users · Servers · Store</text>
+
+  <rect class="box" x="710" y="545" width="150" height="105" rx="18"/>
+  <text class="label" x="736" y="585">Redis</text>
+  <text class="sub" x="736" y="613">Cache · Queue</text>
+
+  <rect class="box" x="895" y="505" width="230" height="145" rx="18"/>
+  <rect x="895" y="505" width="7" height="145" rx="3" fill="#34d399"/>
+  <text class="label" x="921" y="546">Minecraft Server</text>
+  <text class="sub" x="921" y="574">Paper · Docker container</text>
+  <text class="sub" x="921" y="598">Core Plugin · SQLite</text>
+  <text class="sub" x="921" y="622">Gameplay data bridge</text>
+
+  <path class="link" d="M500 475V510Q500 525 485 525H220V535"/>
+  <path class="link" d="M600 475V535"/>
+  <path class="link" d="M700 475V510Q700 525 715 525H785V535"/>
+  <path class="link" d="M735 405H825Q875 405 875 455V560H885"/>
+
+  <text x="600" y="681" text-anchor="middle" fill="#71839d" font-size="12">NGINX routes traffic to the panel, player site, and API</text>
+</svg>
